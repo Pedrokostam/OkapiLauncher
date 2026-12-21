@@ -6,6 +6,7 @@
 		<AssetTargetFallback>uap10.0.18362</AssetTargetFallback>
 		<Platforms>x64;AnyCPU</Platforms>
 		<RootNamespace>OkapiLauncher.Tests.MSTest</RootNamespace>
+		<RunSettingsFilePath>$(MSBuildProjectDirectory)\test.runsettings</RunSettingsFilePath>
 		<ImplicitUsings>enable</ImplicitUsings>
 		<LangVersion>latest</LangVersion>
 	</PropertyGroup>

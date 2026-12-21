@@ -13,6 +13,10 @@ using OkapiLauncher.Properties;
 namespace OkapiLauncher.Helpers;
 public static class ResourceHelper
 {
+    private static readonly string AssemblyName = typeof(ResourceHelper).Assembly.GetName().Name!;
+
+    private static Uri PackUri(string path) => new($"pack://application:,,,/{AssemblyName};component/{path.TrimStart('/')}", UriKind.Absolute);
+
     /// <summary>
     /// Retrieves the stream of the given resource.
     /// </summary>
@@ -20,7 +24,7 @@ public static class ResourceHelper
     /// <returns></returns>
     public static Stream GetResourceStream(string pathToResource)
     {
-        var stream = Application.GetResourceStream(new Uri(pathToResource, UriKind.Relative))?.Stream;
+        var stream = Application.GetResourceStream(PackUri(pathToResource))?.Stream;
         return stream is null ? throw new FileNotFoundException(pathToResource) : stream;
     }
 
@@ -31,7 +35,7 @@ public static class ResourceHelper
     /// <returns></returns>
     public static bool TryGetResourceStream(string pathToResource, [NotNullWhen(true)] out Stream? stream)
     {
-        stream = Application.GetResourceStream(new Uri(pathToResource, UriKind.Relative))?.Stream;
+        stream = Application.GetResourceStream(PackUri(pathToResource))?.Stream;
         return stream is not null;
     }
 

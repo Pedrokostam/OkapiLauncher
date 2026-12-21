@@ -1,5 +1,6 @@
 ﻿using System.Collections.ObjectModel;
 using System.Diagnostics.CodeAnalysis;
+using OkapiLauncher.Core.Models;
 using OkapiLauncher.Core.Models.Apps;
 using OkapiLauncher.Models;
 
@@ -27,5 +28,9 @@ public interface IAvAppFacadeFactory
     /// </summary>
     IEnumerable<AvAppFacade> CreateAllFacades();
     void RediscoverApps();
+    /// <summary>
+    /// Includes or excludes every app of the given <paramref name="types"/> in the taskbar jump list.
+    /// </summary>
+    void SetJumpListInclusion(AvType types, bool included);
     public bool TryGetAppByPath(string path, [NotNullWhen(true)] out AvAppFacade? appFacade);
 }

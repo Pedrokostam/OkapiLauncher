@@ -466,6 +466,56 @@
                                 </TextBlock>
                             </Grid>
                         </Border>
+                        <Border Style="{StaticResource SettingsItem}">
+                            <StackPanel>
+                                <TextBlock Style="{StaticResource SubtitleTextStyle}" Text="{x:Static properties:Resources.SettingsPageJumpListHeader}" />
+                                <TextBlock
+                                    Margin="0,0,0,5"
+                                    Style="{StaticResource BodyTextStyle}"
+                                    Text="{x:Static properties:Resources.SettingsPageJumpListDescription}" />
+                                <WrapPanel>
+                                    <Button
+                                        Margin="0,5,10,0"
+                                        Command="{Binding JumpListIncludeAllCommand}"
+                                        Content="{x:Static properties:Resources.SettingsPageJumpListIncludeAll}"
+                                        Style="{StaticResource SettingsButton}" />
+                                    <Button
+                                        Margin="0,5,10,0"
+                                        Command="{Binding JumpListExcludeAllCommand}"
+                                        Content="{x:Static properties:Resources.SettingsPageJumpListExcludeAll}"
+                                        Style="{StaticResource SettingsButton}" />
+                                </WrapPanel>
+                                <ItemsControl
+                                    Margin="0,10,0,0"
+                                    Focusable="False"
+                                    ItemsSource="{Binding JumpListGroups}">
+                                    <ItemsControl.ItemTemplate>
+                                        <DataTemplate DataType="{x:Type models:JumpListGroup}">
+                                            <StackPanel Margin="0,0,0,5">
+                                                <CheckBox
+                                                    Content="{Binding Header}"
+                                                    FontWeight="SemiBold"
+                                                    IsChecked="{Binding IsChecked, Mode=TwoWay}"
+                                                    IsThreeState="True" />
+                                                <ItemsControl
+                                                    Margin="25,0,0,0"
+                                                    Focusable="False"
+                                                    ItemsSource="{Binding Apps}">
+                                                    <ItemsControl.ItemTemplate>
+                                                        <DataTemplate DataType="{x:Type models:AvAppFacade}">
+                                                            <CheckBox
+                                                                Content="{Binding NameWithVersion}"
+                                                                IsChecked="{Binding IncludeInJumplist, Mode=TwoWay}"
+                                                                ToolTip="{Binding Path}" />
+                                                        </DataTemplate>
+                                                    </ItemsControl.ItemTemplate>
+                                                </ItemsControl>
+                                            </StackPanel>
+                                        </DataTemplate>
+                                    </ItemsControl.ItemTemplate>
+                                </ItemsControl>
+                            </StackPanel>
+                        </Border>
                     </StackPanel>
                 </Grid>
             </ScrollViewer>
