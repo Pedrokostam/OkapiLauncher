@@ -56,15 +56,31 @@ public partial class AvAppFacade : ObservableObject, IAvApp, IComparable<AvAppFa
 
     public bool IsLaunched => ActiveProcesses.Count > 0;
 
-    public AvAppFacade(AvApp avApp, IWindowManagerService? windowManagerService, IMessenger messenger)
+    private readonly IJumpListService? _jumpListService;
+
+    public bool IncludeInJumplist
+    {
+        get => _jumpListService?.IsIncluded(this) ?? true;
+        set => _jumpListService?.SetIncluded(this, value);
+    }
+
+    public AvAppFacade(AvApp avApp, IWindowManagerService? windowManagerService, IMessenger messenger, IJumpListService? jumpListService)
     {
         _avApp = avApp;
+        _jumpListService = jumpListService;
+        if (jumpListService is not null)
+        {
+            // Weak: facades are short-lived and the service is a singleton.
+            WeakEventManager<IJumpListService, EventArgs>.AddHandler(jumpListService, nameof(IJumpListService.InclusionChanged), OnJumpListInclusionChanged);
+        }
         _windowManagerService = new(windowManagerService);
         Version = new AvVersionFacade(avApp.Version);
         SecondaryVersion = avApp.SecondaryVersion is not null ? new AvVersionFacade(avApp.SecondaryVersion) : null;
         _messenger = messenger;
         ActiveProcesses.CollectionChanged += ActiveProcesses_CollectionChanged;
     }
+
+    private void OnJumpListInclusionChanged(object? sender, EventArgs e) => OnPropertyChanged(nameof(IncludeInJumplist));
 
     private void ActiveProcesses_CollectionChanged(object? sender, System.Collections.Specialized.NotifyCollectionChangedEventArgs e)
     {

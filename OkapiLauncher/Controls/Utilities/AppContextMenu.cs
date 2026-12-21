@@ -119,6 +119,20 @@ internal static class AppContextMenu
         };
     }
 
+    private static MenuItem ButtonIncludeInJumplist(AvAppFacade appFacade)
+    {
+        // A themed checkable MenuItem draws its tick in the icon slot, so a real CheckBox is the icon and the item toggles on click.
+        var checkBox = new CheckBox { IsHitTestVisible = false, IsTabStop = false };
+        checkBox.SetBinding(CheckBox.IsCheckedProperty, appFacade.Bind(nameof(AvAppFacade.IncludeInJumplist)));
+        var item = new MenuItem
+        {
+            Header = Properties.Resources.AvAppIncludeInJumplist,
+            Icon = checkBox,
+        };
+        item.Click += (_, _) => appFacade.IncludeInJumplist = !appFacade.IncludeInJumplist;
+        return item;
+    }
+
     private static MenuItem ButtonKillAll(AvAppFacade appFacade)
     {
         var licenseItem = new MenuItem
@@ -176,6 +190,8 @@ internal static class AppContextMenu
         contextMenu.Items.Add(new Separator());
         contextMenu.Items.Add(ButtonOpenLicenseFolder(appFacade));
         contextMenu.Items.Add(ButtonOpenLogFolder(appFacade));
+        contextMenu.Items.Add(new Separator());
+        contextMenu.Items.Add(ButtonIncludeInJumplist(appFacade));
         contextMenu.Items.Add(new Separator());
         contextMenu.Items.Add(ButtonKillAll(appFacade));
         target.ContextMenu = contextMenu;

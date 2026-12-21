@@ -622,6 +622,9 @@ All trademarks, service marks, logos, and copyrights related to the applications
   <data name="AppButtonKillAllName" xml:space="preserve">
     <value>Close all processes</value>
   </data>
+  <data name="AvAppIncludeInJumplist" xml:space="preserve">
+    <value>Include in taskbar jump list</value>
+  </data>
   <data name="AppButtonCopyName" xml:space="preserve">
     <value>Copy executable path</value>
   </data>
@@ -649,6 +652,18 @@ All trademarks, service marks, logos, and copyrights related to the applications
   <data name="SettingsPageProcessMonitorNone" xml:space="preserve">
     <value>The application is unable to monitor running processes.
 Consider launching it with higher privileges.</value>
+  </data>
+  <data name="SettingsPageJumpListHeader" xml:space="preserve">
+    <value>Taskbar jump list</value>
+  </data>
+  <data name="SettingsPageJumpListDescription" xml:space="preserve">
+    <value>Choose which installed apps appear in the jump list of the taskbar icon. Single apps can also be toggled from their context menu.</value>
+  </data>
+  <data name="SettingsPageJumpListIncludeAll" xml:space="preserve">
+    <value>Include all</value>
+  </data>
+  <data name="SettingsPageJumpListExcludeAll" xml:space="preserve">
+    <value>Exclude all (disable jump list)</value>
   </data>
   <data name="AppFacadeExactVersion" xml:space="preserve">
     <value>Exact Version</value>

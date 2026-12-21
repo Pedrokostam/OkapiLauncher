@@ -124,7 +124,16 @@ namespace OkapiLauncher.Properties {
                 return ResourceManager.GetString("AppButtonKillAllName", resourceCulture);
             }
         }
-        
+
+        /// <summary>
+        ///   Looks up a localized string similar to Include in taskbar jump list.
+        /// </summary>
+        public static string AvAppIncludeInJumplist {
+            get {
+                return ResourceManager.GetString("AvAppIncludeInJumplist", resourceCulture);
+            }
+        }
+
         /// <summary>
         ///   Looks up a localized string similar to Launch app.
         /// </summary>
@@ -1230,6 +1239,30 @@ namespace OkapiLauncher.Properties {
         public static string SettingsPageProcessMonitorNone {
             get {
                 return ResourceManager.GetString("SettingsPageProcessMonitorNone", resourceCulture);
+            }
+        }
+
+        public static string SettingsPageJumpListHeader {
+            get {
+                return ResourceManager.GetString("SettingsPageJumpListHeader", resourceCulture);
+            }
+        }
+
+        public static string SettingsPageJumpListDescription {
+            get {
+                return ResourceManager.GetString("SettingsPageJumpListDescription", resourceCulture);
+            }
+        }
+
+        public static string SettingsPageJumpListIncludeAll {
+            get {
+                return ResourceManager.GetString("SettingsPageJumpListIncludeAll", resourceCulture);
+            }
+        }
+
+        public static string SettingsPageJumpListExcludeAll {
+            get {
+                return ResourceManager.GetString("SettingsPageJumpListExcludeAll", resourceCulture);
             }
         }
         
