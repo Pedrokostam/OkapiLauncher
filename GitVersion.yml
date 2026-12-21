@@ -7,7 +7,7 @@ branches:
     increment: Patch
     is-main-branch: true
     prevent-increment:
-      of-merged-branch: false
+      of-merged-branch: true
 
   release:
     regex: ^release[\/-]

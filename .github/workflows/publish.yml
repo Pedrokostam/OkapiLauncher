@@ -51,7 +51,7 @@ jobs:
 
       - name: Run publish script
         run: |
-          ./publish.ps1 -Version "${{ steps.gitversion.outputs.FullSemVer }}"
+          ./publish.ps1 -Version "${{ steps.gitversion.outputs.MajorMinorPatch }}"
           echo "Publish script completed" >> $env:GITHUB_STEP_SUMMARY
 
       - name: Find built data
