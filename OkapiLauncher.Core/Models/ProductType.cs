@@ -6,6 +6,7 @@ using System.Threading.Tasks;
 using OkapiLauncher.Core.Exceptions;
 
 namespace OkapiLauncher.Core.Models;
+
 [Flags]
 public enum AvType
 {
@@ -140,10 +141,34 @@ public class ProductType : IComparable<ProductType>, IComparable
     }
     private static AvType CheckDlType(string filepath)
     {
-        var root = new FileInfo(filepath).Directory!.Parent!.Parent!.FullName;
-        var deps = Path.Join(root, "Deps_x64");
-        var cudaPresent = Directory.EnumerateFiles(deps, "cublas*.dll").Any();
-        return cudaPresent ? AvType.DeepLearningGPU : AvType.DeepLearningCPU;
+        try
+        {
+            var root = new FileInfo(filepath).Directory!.Parent!.Parent!.FullName;
+            var deps = Path.Join(root, "Deps_x64");
+            if (Directory.Exists(deps))
+            {
+                var cudaPresent = Directory.EnumerateFiles(deps, "cublas*.dll").Any();
+                if (cudaPresent)
+                {
+                    return AvType.DeepLearningGPU;
+                }
+            }
+            var torch = Path.Join(root, "Deps_x64");
+            if (Directory.Exists(deps))
+            {
+                var cudaPresent = Directory.EnumerateFiles(deps, "cublas*.dll").Any();
+                if (cudaPresent)
+                {
+                    return AvType.DeepLearningGPU;
+                }
+            }
+            return AvType.DeepLearningCPU;
+        }
+        catch (Exception)
+        {
+            return AvType.DeepLearningCPU;
+        }
+
     }
     /// <summary>
     /// Find matching <see cref="ProductType"/> based on the filename.
