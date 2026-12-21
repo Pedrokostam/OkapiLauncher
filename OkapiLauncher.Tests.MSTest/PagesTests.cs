@@ -29,6 +29,8 @@ public class PagesTests
     {
         if (System.Windows.Application.Current == null)
         { new System.Windows.Application { ShutdownMode = ShutdownMode.OnExplicitShutdown }; }
+        System.Windows.Application.Current.Properties["AutoCheckForUpdatesEnabled"] = false;
+        System.Windows.Application.Current.Properties[nameof(OkapiLauncher.Controls.Utilities.ButtonSettings)] = OkapiLauncher.Controls.Utilities.ButtonSettings.Default;
     }
 
     public PagesTests()

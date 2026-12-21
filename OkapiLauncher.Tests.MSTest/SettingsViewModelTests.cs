@@ -24,6 +24,7 @@ public class SettingsViewModelTests
         var mockThemeSelectorService = new Mock<IThemeSelectorService>();
         mockThemeSelectorService.Setup(mock => mock.GetCurrentTheme()).Returns(AppTheme.Light);
         var mockAppConfig = new Mock<IOptions<AppConfig>>();
+        mockAppConfig.Setup(mock => mock.Value).Returns(new AppConfig());
         var mockGenSettings = new Mock<IGeneralSettingsService>();
         var mockSystemService = new Mock<ISystemService>();
         var mockFileUpdateService = new Mock<IUpdateCheckService>();
@@ -60,6 +61,7 @@ public class SettingsViewModelTests
         var mockThemeSelectorService = new Mock<IThemeSelectorService>();
         var mockGenSettings = new Mock<IGeneralSettingsService>();
         var mockAppConfig = new Mock<IOptions<AppConfig>>();
+        mockAppConfig.Setup(mock => mock.Value).Returns(new AppConfig());
         var mockSystemService = new Mock<ISystemService>();
         var mockApplicationInfoService = new Mock<IApplicationInfoService>();
         var mockFileAssociationService = new Mock<IFileAssociationService>();
@@ -89,7 +91,7 @@ public class SettingsViewModelTests
         );
         settingsVm.OnNavigatedTo(null);
 
-        Assert.AreEqual($"Aurora Vision Launcher - {testVersion}", settingsVm.VersionDescription);
+        Assert.AreEqual($"{OkapiLauncher.Properties.Resources.AppDisplayName} - {testVersion}", settingsVm.VersionDescription);
     }
 
     [TestMethod]
@@ -98,6 +100,7 @@ public class SettingsViewModelTests
         var mockThemeSelectorService = new Mock<IThemeSelectorService>();
         var mockGenSettings = new Mock<IGeneralSettingsService>();
         var mockAppConfig = new Mock<IOptions<AppConfig>>();
+        mockAppConfig.Setup(mock => mock.Value).Returns(new AppConfig());
         var mockFileUpdateService = new Mock<IUpdateCheckService>();
         var mockSystemService = new Mock<ISystemService>();
         var mockApplicationInfoService = new Mock<IApplicationInfoService>();
