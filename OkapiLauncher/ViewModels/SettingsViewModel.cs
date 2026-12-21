@@ -80,7 +80,8 @@ public partial class SettingsViewModel : ObservableObject, INavigationAware
                               "");
         _avAppFacadeDummy = new(app,
                                 windowManagerService: null,
-                               _messenger);
+                               _messenger,
+                                jumpListService: null);
         //ButtonSettings = _appConfig.ButtonSettings with { VisibleButtons = VisibleButtons.All };
         ButtonSettingsVm = new ButtonSettingsViewModel(_generalSettingsService);
         //ButtonSettings = ButtonSettingsVm.Settings;
@@ -143,6 +144,7 @@ public partial class SettingsViewModel : ObservableObject, INavigationAware
         CurrentAccent = _themeSelectorService.GetCurrentAccent();
         _processManagerService.PropertyChanged += _processManagerService_PropertyChanged;
         UpdateStatus();
+        RefreshJumpListGroups();
     }
 
     [RelayCommand]
@@ -220,6 +222,7 @@ public partial class SettingsViewModel : ObservableObject, INavigationAware
         }
         CustomSources.Add(source);
         _avAppFacadeFactory.RediscoverApps();
+        RefreshJumpListGroups();
     }
     [RelayCommand]
     private void RemoveSource(object toDelete)
@@ -228,6 +231,7 @@ public partial class SettingsViewModel : ObservableObject, INavigationAware
         {
             CustomSources.Remove(source);
             _avAppFacadeFactory.RediscoverApps();
+            RefreshJumpListGroups();
         }
     }
     [RelayCommand]
@@ -237,6 +241,28 @@ public partial class SettingsViewModel : ObservableObject, INavigationAware
         {
             await _contentDialogService.ShowSourceEditor(source);
             _avAppFacadeFactory.RediscoverApps();
+            RefreshJumpListGroups();
+        }
+    }
+    [RelayCommand]
+    private void JumpListIncludeAll() => _avAppFacadeFactory.SetJumpListInclusion(AvType.Professional | AvType.Runtime | AvType.DeepLearning, true);
+    [RelayCommand]
+    private void JumpListExcludeAll() => _avAppFacadeFactory.SetJumpListInclusion(AvType.Professional | AvType.Runtime | AvType.DeepLearning, false);
+    public ObservableCollection<JumpListGroup> JumpListGroups { get; } = [];
+    private void RefreshJumpListGroups()
+    {
+        JumpListGroups.Clear();
+        var facades = _avAppFacadeFactory.CreateAllFacades().Where(x => x.IsExecutable).OrderBy(x => x).ToList();
+        AddJumpListGroup(Properties.Resources.AppProductTypeProfessionalLabel, AvType.Professional, facades.Where(x => x.Type.Type == AvType.Professional));
+        AddJumpListGroup(Properties.Resources.AppProductTypeDeepLearningLabel, AvType.DeepLearning, facades.Where(x => x.Type.HasFlag(AvType.DeepLearning)));
+        AddJumpListGroup(Properties.Resources.AppProductTypeRuntimeLabel, AvType.Runtime, facades.Where(x => x.Type.Type == AvType.Runtime));
+    }
+    private void AddJumpListGroup(string header, AvType type, IEnumerable<AvAppFacade> apps)
+    {
+        var list = apps.ToList();
+        if (list.Count > 0)
+        {
+            JumpListGroups.Add(new JumpListGroup(header, type, list, _avAppFacadeFactory));
         }
     }
     [RelayCommand]

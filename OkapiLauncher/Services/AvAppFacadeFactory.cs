@@ -12,6 +12,7 @@ using System.Windows.Shell;
 using CommunityToolkit.Mvvm.Messaging;
 using Microsoft.WindowsAPICodePack.Taskbar;
 using OkapiLauncher.Contracts.Services;
+using OkapiLauncher.Core.Models;
 using OkapiLauncher.Core.Models.Apps;
 using OkapiLauncher.Models;
 
@@ -50,7 +51,7 @@ public class AvAppFacadeFactory : IAvAppFacadeFactory
         {
             return null;
         }
-        return new(concrete, _windowManagerService, _messenger);
+        return new(concrete, _windowManagerService, _messenger, _jumpListService);
     }
 
     public void Populate(IList<AvAppFacade> appFacades, bool clear = true, Action<AvAppFacade>? perItemAction = null) => Populate(_avApps, appFacades, clear, perItemAction);
@@ -80,6 +81,8 @@ public class AvAppFacadeFactory : IAvAppFacadeFactory
         _avApps.AddRange(detected);
         _jumpListService.SetTasks(_avApps);
     }
+
+    public void SetJumpListInclusion(AvType types, bool included) => _jumpListService.SetIncluded(types, included);
 
     public IEnumerable<AvAppFacade> CreateAllFacades() => AvApps.Select(Create).OfType<AvAppFacade>();
 
